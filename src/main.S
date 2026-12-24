@@ -1,19 +1,7 @@
 .section .text.main, "ax", %progbits
 .global main
 
-#define PIN(x)  ((x * 3) + 0)
-#define DDR(x)  (PIN(x) + 1)
-#define PORT(x) (PIN(x) + 2)
-
-.equ PINB, PIN(1)
-.equ PINC, PIN(2)
-.equ PIND, PIN(3)
-.equ DDRB, DDR(1)
-.equ DDRC, DDR(2)
-.equ DDRD, DDR(3)
-.equ PORTB, PORT(1)
-.equ PORTC, PORT(2)
-.equ PORTD, PORT(3)
+.include "defines.inc"
 
 main:
 
@@ -40,108 +28,65 @@ main:
   ldi r24, 8
   rcall usart_init
 
-  // String F
-  ldi r25, hi8(stringf)
-  ldi r24, lo8(stringf)
+  // Hello World from FLASH
+  ldi r25, hi8(hello_stringf)
+  ldi r24, lo8(hello_stringf)
   call usart_putsf
 
-  // String R
-  ldi r25, hi8(stringr)
-  ldi r24, lo8(stringr)
-  call usart_puts
+  // Set D13(LED) to output
+  sbi DDRB, D13   // Set Data Direction = Output(1)
+  sbi PORTB, D13  // Set Value = High(1)
+1:
+  sbi PINB, D13   // Hardware XOR (Toggle D13)
 
-  // String B
-  ldi r25, hi8(stringb)
-  ldi r24, lo8(stringb)
-  call usart_puts
-
-  // Blink
-  sbi DDRB, 5
-  sbi PORTB, 5
-.led_loop:
-
-  rcall usart_rx
-  rcall usart_tx
-  rjmp .led_loop
-
-  // Toggle D13
-  sbi PINB, 5
-
-  // Delay 1s
-  ldi r26, lo8(1000)
-  ldi r27, hi8(1000)
-.delay_1s:
-  // Delay 1ms
-  ldi r24, lo8(1999)
-  ldi r25, hi8(1999)
-.delay_1ms:
-  sbiw r24, 1
-  brne .delay_1ms
-.delay_1ms_end:
-  sbiw r26, 1
-  brne .delay_1s
-.delay_1s_end:
-
-  rjmp .led_loop
-
-  // Return
-  ret
-
+  // Delay 1000ms
+  ldi r25, hi8(1000)
+  ldi r24, lo8(1000)
+  rcall delay
+  rjmp 1b
 
 memset:
-// 25:24 = 0x0000BYTE
-// 23:22 = dest
-// 21:20 = limit
-
-  // Move dest
+// Move dest
   movw ZL, r22
-
 1:
-  // if (dest >= limit) return;
   cp  ZL, r20
   cpc ZH, r21
   brsh 2f
-
-  // *dest++ = byte
   st  Z+, r24
   rjmp 1b
-
 2:
   ret
 
 memcpyf:
-// 25:24 = src
-// 23:22 = dest
-// 21:20 = limit (src + size)
-
-  // Move dest, src
+// Move dest, src
   movw ZL, r24
   movw XL, r22
-
 1:
-  // if (dest >= limit) return;
   cp  XL, r20
   cpc XH, r21
   brsh 2f
-
-  // *dest++ = load_from_flash(src++);
   lpm r18, Z+
   st  X+, r18
   rjmp 1b
-
 2:
+  ret
+
+delay:
+  // 1ms delay
+  ldi r27, hi8(1999)
+  ldi r26, lo8(1999)
+3:
+  // ticks loop
+  sbiw r26, 1
+  brne 3b
+  // milliseconds loop
+  sbiw r24, 1
+  brne delay
+// After delay
   ret
 
 
 .section .rodata.main, "a", %progbits
-stringf:
-  .asciz "Hello, FLASH!"
-
-.section .data.main, "aw", %progbits
-stringr:
-  .asciz "Hello, SRAM!"
-
-.section .bss.main, "aw", %nobits
-stringb:
-  .skip 512
+hello_stringf:
+  .asciz "Hello, World!"
 

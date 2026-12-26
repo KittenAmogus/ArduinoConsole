@@ -8,10 +8,10 @@
 
 RESET_Handler:
   // Stack init
-  ldi r16, hi8(_estack)
-  ldi r17, lo8(_estack)
-  out SPL, r16
+  ldi r17, hi8(_estack)
+  ldi r16, lo8(_estack)
   out SPH, r17
+  out SPL, r16
 
   // Disable interrupts, clear SREG
   cli

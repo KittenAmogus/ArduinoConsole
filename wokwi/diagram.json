@@ -1,0 +1,138 @@
+{
+"version": 1,
+"author": "KittenAmogus",
+"editor": "wokwi",
+"serialMonitor": {
+  "display": "terminal",
+  "baudRate": 57600
+},
+"parts": [
+  { "type": "wokwi-arduino-nano", "id": "nano", "top": 0, "left": 0, "attrs": {} },
+  { "type": "wokwi-led", "id": "led", "top": 160, "left": 180, "attrs": {} },
+  {
+    "type": "board-ssd1306",
+    "id": "oled",
+    "top": 85,
+    "left": 30,
+    "attrs": { "i2cAddress": "0x3c" }
+  },
+  {
+    "type": "wokwi-buzzer",
+    "id": "buzzer",
+    "top": -15,
+    "left": -80,
+    "rotate": 270,
+    "attrs": { "volume": "0.1" }
+  },
+
+  {
+    "type": "wokwi-pushbutton-6mm",
+    "id": "UP",
+    "top": 90,
+    "left": -35,
+    "rotate": 180,
+    "attrs": { "color": "green" }
+  },
+  {
+    "type": "wokwi-pushbutton-6mm",
+    "id": "RIGHT",
+    "top": 115,
+    "left": -10,
+    "rotate": -90,
+    "attrs": { "color": "green" }
+  },
+  {
+    "type": "wokwi-pushbutton-6mm",
+    "id": "DOWN",
+    "top": 140,
+    "left": -35,
+    "rotate": 0,
+    "attrs": { "color": "green" }
+  },
+  {
+    "type": "wokwi-pushbutton-6mm",
+    "id": "LEFT",
+    "top": 115,
+    "left": -60,
+    "rotate": 90,
+    "attrs": { "color": "green" }
+  },
+
+  {
+    "type": "wokwi-pushbutton-6mm",
+    "id": "X",
+    "top": 90,
+    "left": 165,
+    "rotate": 180,
+    "attrs": { "color": "blue" }
+  },
+  {
+    "type": "wokwi-pushbutton-6mm",
+    "id": "Y",
+    "top": 115,
+    "left": 140,
+    "rotate": 90,
+    "attrs": { "color": "green" }
+  },
+  {
+    "type": "wokwi-pushbutton-6mm",
+    "id": "B",
+    "top": 140,
+    "left": 165,
+    "rotate": 0,
+    "attrs": { "color": "yellow" }
+  },
+  {
+    "type": "wokwi-pushbutton-6mm",
+    "id": "A",
+    "top": 115,
+    "left": 190,
+    "rotate": -90,
+    "attrs": { "color": "red" }
+  },
+  {
+    "type": "wokwi-pushbutton-6mm",
+    "id": "SELECT",
+    "top": 175,
+    "left": 40,
+    "rotate": 0,
+    "attrs": { "color": "grey" }
+  },
+  {
+    "type": "wokwi-pushbutton-6mm",
+    "id": "START",
+    "top": 175,
+    "left": 90,
+    "rotate": 0,
+    "attrs": { "color": "black" }
+  },
+
+  { "type": "wokwi-text", "id": "text1", "top": 115, "left": 215, "attrs": { "text": "A" } },
+  { "type": "wokwi-text", "id": "text1", "top": 160, "left": 173, "attrs": { "text": "B" } },
+  { "type": "wokwi-text", "id": "text1", "top": 115, "left": 135, "attrs": { "text": "Y" } },
+  { "type": "wokwi-text", "id": "text1", "top": 75, "left": 173, "attrs": { "text": "X" } },
+  { "type": "wokwi-text", "id": "text1", "top": 200, "left": 30, "attrs": { "text": "Select" } },
+  { "type": "wokwi-text", "id": "text1", "top": 200, "left": 85, "attrs": { "text": "Start" } }
+
+],
+"connections": [
+  [ "nano:0", "$serialMonitor:TX", "",[] ], [ "nano:1", "$serialMonitor:RX", "",[] ],
+  [ "nano:3.3V", "oled:VCC", "",[] ], [ "nano:GND.1", "oled:GND", "",[] ],
+  [ "nano:A4", "oled:SDA", "",[] ], [ "nano:A5", "oled:SCL", "",[] ],
+  [ "nano:3", "buzzer:2", "",[] ], [ "nano:GND.1", "buzzer:1", "",[] ],
+  [ "nano:13", "led:A", "",[] ], [ "nano:GND.1", "led:C", "",[] ],
+
+  [ "nano:A0", "UP:2.r", "",[] ], [ "UP:1.r", "RIGHT:1.r", "",[] ],
+  [ "nano:A1", "RIGHT:2.r", "",[] ], [ "RIGHT:1.r", "DOWN:1.r", "",[] ],
+  [ "nano:A2", "DOWN:2.r", "",[] ], [ "DOWN:1.r", "LEFT:1.r", "",[] ],
+  [ "nano:A3", "LEFT:2.r", "",[] ], [ "LEFT:1.r", "nano:GND.1", "",[] ],
+
+  [ "nano:4", "X:2.r", "",[] ], [ "X:1.r", "Y:1.r", "",[] ],
+  [ "nano:5", "Y:2.r", "",[] ], [ "Y:1.r", "B:1.r", "",[] ],
+  [ "nano:6", "B:2.r", "",[] ], [ "B:1.r", "A:1.r", "",[] ],
+  [ "nano:7", "A:2.r", "",[] ], [ "A:1.r", "nano:GND.1", "",[] ],
+
+  [ "nano:8", "SELECT:2.r", "",[] ], [ "SELECT:1.r", "START:1.r", "",[] ],
+  [ "nano:9", "START:2.r", "",[] ], [ "START:1.r", "nano:GND.1", "",[] ]
+  ]
+}

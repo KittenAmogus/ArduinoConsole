@@ -14,6 +14,20 @@ main:
   ldi r24, lo8(hello_world_P)
   rcall usart_putstr_P
 
+.display:
+  rcall sh1106_init
+
+  ; Fill display with checkerboard pattern
+  ldi r24, 8
+1:
+  push r24
+  ldi r23, hi8(checkboard_page)
+  ldi r22, lo8(checkboard_page)
+  rcall sh1106_write_page_P
+  pop r24
+  subi r24, 1
+  brne 1b
+
   ; Blink D13
 .blink:
   ; Set D13 to output, high
@@ -35,3 +49,7 @@ main:
 hello_world_P:
   .asciz "Hello, World!\r\n"
 
+checkboard_page:
+  .rept 64
+    .byte 0xaa, 0x55
+  .endr

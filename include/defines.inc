@@ -13,6 +13,24 @@
 .equ WDCE, 4
 
 ; =====================================
+; TWI
+; =====================================
+
+.equ TWBR, 0xb8
+.equ TWSR, 0xb9
+.equ TWAR, 0xba
+.equ TWDR, 0xbb
+.equ TWCR, 0xbc
+.equ TWAMR, 0xbd
+
+.equ TWIE, 0
+.equ TWEN, 2
+.equ TWSTO, 4
+.equ TWSTA, 5
+.equ TWEA, 6
+.equ TWINT, 7
+
+; =====================================
 ; USART0
 ; =====================================
 

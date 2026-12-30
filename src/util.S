@@ -1,14 +1,108 @@
 .section .text.util, "ax", %progbits
 
+#include "defines.inc"
+
 .global delay
 .global memset
 .global memcpy
 .global memcpy_P
 
+; Write with logical operation
+.global memop
+.global memop_cpy
+.global memop_cpy
+
 .global usart_putstr
 .global usart_putstr_P
 .global usart_putstrn
 .global usart_putstrn_P
+
+.macro memop_loop op
+  .loop_\op:
+    ; if (count-- < 0) return
+    subi r20, 1
+    sbci r21, 0
+    brlo 2f
+
+    ; Read byte and apply operation
+    ld r24, X
+    \op r24, r22
+
+    ; Write byte
+    st X+, r24
+    rjmp .loop_\op
+.endm
+
+.macro memop_cpy_loop op
+  .loop_\op\()c:
+    ; if (count-- < 0) return
+    subi r20, 1
+    sbci r21, 0
+    brlo 2f
+
+    ; Read byte
+    sbrc r18, BIT_FLASH
+    lpm r22, Z+
+    sbrs r18, BIT_FLASH
+    ld  r22, Z+
+    eor r22, r19
+
+    ; Apply operation
+    ld r24, X
+    \op r24, r22
+
+    ; Write byte
+    st X+, r24
+    rjmp .loop_\op\()c
+.endm
+
+; memop_cpy(r24=dest, r22=src, r20=count, r18=op_mask)
+memop_cpy:
+  movw XL, r24
+  movw ZL, r22
+
+  ; Set inversion
+  clr r19       ; byte ^ r0 = byte
+  sbrc r18, BIT_INVERT
+  ldi r19, 0xff ; byte ^ r0 = ~byte
+
+  ; Select operation
+  sbrc r18, BIT_OP_OR
+  rjmp .loop_orc
+  sbrc r18, BIT_OP_XOR
+  rjmp .loop_eorc
+
+  memop_cpy_loop and
+  memop_cpy_loop or
+  memop_cpy_loop eor
+2:
+  ret
+
+; memop(r24=dest, r22=byte, r20=count, r18=op_mask)
+memop:
+  movw XL, r24
+
+  ; Invert
+  ldi r19, 0xff
+  sbrc r18, BIT_INVERT
+  eor r22, r19
+
+  ; Select operation
+  sbrc r18, BIT_OP_OR
+  rjmp .loop_or
+  sbrc r18, BIT_OP_XOR
+  rjmp .loop_eor
+
+  ; Write byte
+  ;st X+, r24
+  ;rjmp .loop_and
+
+  ; Loops
+  memop_loop and
+  memop_loop or
+  memop_loop eor
+2:
+  ret
 
 ; usart_putstr(r24=charptr)
 .macro usart_putstr_func name, is_flash

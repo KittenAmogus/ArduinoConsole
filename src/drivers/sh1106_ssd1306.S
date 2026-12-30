@@ -5,6 +5,7 @@
 .global sh1106_set_page
 .global sh1106_write_page
 .global sh1106_write_page_P
+.global sh1106_set_contrast
 .global sh1106_set_invert
 .global sh1106_set_matrix_on
 .global sh1106_set_start_line
@@ -137,6 +138,15 @@ sh1106_init:
 ; =====================================
 ; Control
 ; =====================================
+
+sh1106_set_contrast:
+  mov r0, r24
+  cmd_start
+  sendb 0x81
+  mov r24, r0
+  rcall twi_write
+  cmd_stop
+  ret
 
 sh1106_set_colL:
   clr r19       ; Set colL

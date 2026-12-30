@@ -1,5 +1,5 @@
 ; =====================================
-; OTHER (SP, WDT)
+; OTHER (SP, WDT, MEMOP, DISPLAY)
 ; =====================================
 
 .equ SPL, 0x3d
@@ -11,6 +11,16 @@
 .equ WDTCSR, 0x60
 .equ WDE, 3
 .equ WDCE, 4
+
+.equ BIT_OP_OR, 0
+.equ BIT_OP_AND, 1
+.equ BIT_OP_XOR, 2
+.equ BIT_INVERT, 3
+.equ BIT_FLASH, 4
+
+.equ BLACK, 0
+.equ WHITE, 1
+.equ INVERT, 2
 
 ; =====================================
 ; TWI

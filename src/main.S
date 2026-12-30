@@ -4,6 +4,12 @@
 
 .include "defines.inc"
 
+.macro puts string
+  ldi r25, hi8(\string\())
+  ldi r24, lo8(\string\())
+  rcall usart_putstr_P
+.endm
+
 main:
 
   ; Init USART and print message
@@ -15,18 +21,24 @@ main:
   rcall usart_putstr_P
 
 .display:
-  rcall sh1106_init
+  rcall display_init
 
-  ; Fill display with checkerboard pattern
-  ldi r24, 8
-1:
-  push r24
-  ldi r23, hi8(checkboard_page)
-  ldi r22, lo8(checkboard_page)
-  rcall sh1106_write_page_P
-  pop r24
-  subi r24, 1
-  brne 1b
+  ; set_page(0)
+  ldi r24, 0
+  rcall display_set_page
+.page_loop:
+
+  ; set_color(WHITE)
+  ldi r24, WHITE
+  rcall display_set_color
+
+  ; fill_page()
+  rcall display_fill_page
+
+  ; nextPage()
+  rcall display_flush_page
+  rcall display_next_page
+  brne .page_loop
 
   ; Blink D13
 .blink:

@@ -30,11 +30,11 @@
     rcall sh1106_set_page
 
     ; Set columnH
-    mov r24, r0
+    mov r24, r1
     rcall sh1106_set_colH
 
     ; Set columnL
-    mov r24, r0
+    mov r24, r1
     rcall sh1106_set_colL
     cmd_stop
 
@@ -150,12 +150,12 @@ sh1106_set_contrast:
 
 sh1106_set_colL:
   clr r19       ; Set colL
-  subi r19, -DISPLAY_OFFSET
+  subi r24, -DISPLAY_OFFSET
   andi r24, 15  ; lower
   rjmp sh1106_set
 sh1106_set_colH:
   ldi r19, 0x10 ; Set colH
-  subi r19, -DISPLAY_OFFSET
+  subi r24, -DISPLAY_OFFSET
   swap r24
   andi r24, 15  ; higher
   rjmp sh1106_set

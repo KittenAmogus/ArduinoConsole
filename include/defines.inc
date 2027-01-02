@@ -1,64 +1,10 @@
 ; =====================================
-; OTHER (SP, WDT, MEMOP, DISPLAY)
+; DISPLAY
 ; =====================================
-
-.equ SPL, 0x3d
-.equ SPH, 0x3e
-
-.equ MCUSR, 0x34
-.equ WDRF, 3
-
-.equ WDTCSR, 0x60
-.equ WDE, 3
-.equ WDCE, 4
-
-.equ BIT_OP_OR, 0
-.equ BIT_OP_AND, 1
-.equ BIT_OP_XOR, 2
-.equ BIT_INVERT, 3
-.equ BIT_FLASH, 4
 
 .equ BLACK, 0
 .equ WHITE, 1
 .equ INVERT, 2
-
-; =====================================
-; TWI
-; =====================================
-
-.equ TWBR, 0xb8
-.equ TWSR, 0xb9
-.equ TWAR, 0xba
-.equ TWDR, 0xbb
-.equ TWCR, 0xbc
-.equ TWAMR, 0xbd
-
-.equ TWIE, 0
-.equ TWEN, 2
-.equ TWSTO, 4
-.equ TWSTA, 5
-.equ TWEA, 6
-.equ TWINT, 7
-
-; =====================================
-; USART0
-; =====================================
-
-.equ UCSR0A, 0xc0
-.equ UCSR0B, 0xc1
-.equ UCSR0C, 0xc2
-.equ UBRR0L, 0xc4
-.equ UBRR0H, 0xc5
-.equ UDR0,   0xc6
-
-.equ TXEN0, 3
-.equ RXEN0, 4
-.equ UDRE0, 5
-.equ TXC0, 6
-.equ RXC0, 7
-.equ U2X0, 1
-.equ UCSZ00, 1
-.equ UCSZ01, 2
 
 ; =====================================
 ; GPIO D0-D13, A0-A3

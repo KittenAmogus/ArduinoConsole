@@ -5,7 +5,19 @@
 .global twi_write
 .global twi_stop
 
-.include "defines.inc"
+.equ TWBR, 0xb8
+.equ TWSR, 0xb9
+.equ TWAR, 0xba
+.equ TWDR, 0xbb
+.equ TWCR, 0xbc
+.equ TWAMR, 0xbd
+
+.equ TWIE, 0
+.equ TWEN, 2
+.equ TWSTO, 4
+.equ TWSTA, 5
+.equ TWEA, 6
+.equ TWINT, 7
 
 .equ TWI_STANDART_F, 100000
 .equ TWI_FASTMODE_F, 400000
@@ -39,7 +51,7 @@ twi_init:
   sts TWCR, r18
   ret
 
-; twi_start(ADDR)
+; twi_start(r24=slave_addr)
 twi_start:
   ; Wait for TWSTO clear
 1:
@@ -59,7 +71,7 @@ twi_start:
 
   lsl r24 ; Write SLA+W in twi_write
 
-; twi_write(byte)
+; twi_write(r24=byte)
 twi_write:
   ; Write byte
   sts TWDR, r24

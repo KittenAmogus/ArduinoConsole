@@ -14,10 +14,10 @@ DISPLAY_CONTRAST ?= 0xcf
 UART_BAUDRATE = 57600
 F_CPU ?= 8000000
 
-ifeq ($(MAKECMDGOALS),sim)
+ifneq ($(filter sim,$(MAKECMDGOALS)),)
 	USE_SSD1306_CMDS = 1
 	DISPLAY_OFFSET = 0
-  F_CPU = 16000000
+	F_CPU = 16000000
 endif
 
 CFLAGS = -mmcu=atmega328p -ffreestanding \

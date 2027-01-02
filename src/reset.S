@@ -2,7 +2,15 @@
 
 .global reset_handler
 
-.include "defines.inc"
+.equ SPL, 0x3d
+.equ SPH, 0x3e
+
+.equ MCUSR, 0x34
+.equ WDRF, 3
+
+.equ WDTCSR, 0x60
+.equ WDE, 3
+.equ WDCE, 4
 
 reset_handler:
 

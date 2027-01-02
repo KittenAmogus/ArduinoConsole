@@ -5,7 +5,21 @@
 .global usart_tx
 .global usart_rx
 
-.include "defines.inc"
+.equ UCSR0A, 0xc0
+.equ UCSR0B, 0xc1
+.equ UCSR0C, 0xc2
+.equ UBRR0L, 0xc4
+.equ UBRR0H, 0xc5
+.equ UDR0,   0xc6
+
+.equ TXEN0, 3
+.equ RXEN0, 4
+.equ UDRE0, 5
+.equ TXC0, 6
+.equ RXC0, 7
+.equ U2X0, 1
+.equ UCSZ00, 1
+.equ UCSZ01, 2
 
 ; Baudrate = 57600, error -0.8%
 .equ UBRR0_VAL, 34
